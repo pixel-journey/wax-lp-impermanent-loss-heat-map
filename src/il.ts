@@ -35,6 +35,11 @@ export function isZeroIl(num: bigint, den: bigint): boolean {
   return fullRangeIlBps(num, den) === 0n;
 }
 
+/** True when |IL| is strictly positive (ratio is not 1:1). */
+export function hasPositiveIl(num: bigint, den: bigint): boolean {
+  return !isZeroIl(num, den);
+}
+
 export function insideSymmetric(
   ratioNum: bigint,
   ratioDen: bigint,
