@@ -40,6 +40,12 @@ export function hasPositiveIl(num: bigint, den: bigint): boolean {
   return !isZeroIl(num, den);
 }
 
+/** True when the price ratio is exactly 1 (num === den). */
+export function isUnitRatio(num: bigint, den: bigint): boolean {
+  if (num <= 0n || den <= 0n) throw new Error("ratio must be positive");
+  return num === den;
+}
+
 export function insideSymmetric(
   ratioNum: bigint,
   ratioDen: bigint,
