@@ -61,6 +61,16 @@ export function insideSymmetric(
   return belowOrAtTop && aboveOrAtBottom;
 }
 
+/** True when the ratio sits outside the symmetric band. */
+export function isOutsideSymmetric(
+  ratioNum: bigint,
+  ratioDen: bigint,
+  widthNum: bigint,
+  widthDen: bigint
+): boolean {
+  return !insideSymmetric(ratioNum, ratioDen, widthNum, widthDen);
+}
+
 export type Cell = { ratio: string; ilBps: bigint; inside: boolean };
 
 export function heatRow(
@@ -109,8 +119,7 @@ export function feesCoverIl(
   if (feeIncomeBps < 0n) return { ok: false, reason: "feeIncomeBps must be non-negative" };
   const ilMag = ilMagnitudeBps(num, den);
   const covered = feeIncomeBps >= ilMag;
-  const gap = covered ? 0n : ilMag - feeIncomeBps;
-  return { ok: true, ilMag, covered, gap };
+  const gap = covered { ok: true, ilMag, covered, gap };
 }
 
 export const SAMPLE_RATIOS: [bigint, bigint][] = [
