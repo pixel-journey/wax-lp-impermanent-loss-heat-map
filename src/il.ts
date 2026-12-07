@@ -30,6 +30,11 @@ export function ilMagnitudeBps(num: bigint, den: bigint): bigint {
   return v < 0n ? -v : v;
 }
 
+/** True when full-range IL is exactly 0 bps (price ratio 1:1). */
+export function isZeroIl(num: bigint, den: bigint): boolean {
+  return fullRangeIlBps(num, den) === 0n;
+}
+
 export function insideSymmetric(
   ratioNum: bigint,
   ratioDen: bigint,
