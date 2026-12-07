@@ -9,6 +9,7 @@ import {
   ilSymmetric,
   insideSymmetric,
   isqrt,
+  isZeroIl,
   SAMPLE_RATIOS,
 } from "./il";
 
@@ -24,6 +25,8 @@ describe("isqrt", () => {
 describe("full-range IL", () => {
   it("is zero at entry and -2000 bps at 4x", () => {
     expect(fullRangeIlBps(1n, 1n)).toBe(0n);
+    expect(isZeroIl(1n, 1n)).toBe(true);
+    expect(isZeroIl(4n, 1n)).toBe(false);
     expect(fullRangeIlBps(4n, 1n)).toBe(-2000n);
     expect(ilMagnitudeBps(4n, 1n)).toBe(2000n);
   });
