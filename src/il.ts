@@ -123,6 +123,17 @@ export function feesCoverIl(
   return { ok: true, ilMag, covered, gap };
 }
 
+/** True when fee income does not cover |IL| (gap is positive). Not financial advice. */
+export function isUncovered(
+  num: bigint,
+  den: bigint,
+  feeIncomeBps: bigint
+): { ok: false; reason: string } | { ok: true; uncovered: boolean } {
+  const row = feesCoverIl(num, den, feeIncomeBps);
+  if (!row.ok) return row;
+  return { ok: true, uncovered: !row.covered };
+}
+
 export const SAMPLE_RATIOS: [bigint, bigint][] = [
   [1n, 4n],
   [1n, 2n],
